@@ -62,6 +62,8 @@ dev14.print()
 var library15 = new Library()
 library15.addBook(book6)
 library15.books.forEach(b => {
+    console.log('bai 15');
+    
     b.print()
 });
 // bai 16
