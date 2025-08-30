@@ -236,7 +236,22 @@ const fetchUser = async (id: number): Promise<User> => {
   }
 })();
 // 19. Create an async function fetchUsers(ids: number[]) that calls fetchUser for each ID.
+const fetchUsers = async (ids: number[]): Promise<User[]> => {
+  const userPromises = ids.map(id => fetchUser(id));
+  return await Promise.all(userPromises);
+};
 
+(async () => {
+  try {
+    const users = await fetchUsers([1, -2, 3]);
+    console.log("Bai 19 Fetched users:");
+    users.forEach(user => {
+      console.log(`ID = ${user.id}, Name = ${user.name}`);
+    });
+  } catch (error) {
+    console.error(`Error: ${error}`);
+  }
+})();
 // 20. Add a timeout: if the API call takes more than 2 seconds, throw an error.
 
 // C. Fetch API & Simulated I/O

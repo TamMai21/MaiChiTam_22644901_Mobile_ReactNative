@@ -8,6 +8,13 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
         step((generator = generator.apply(thisArg, _arguments || [])).next());
     });
 };
+var __asyncValues = (this && this.__asyncValues) || function (o) {
+    if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
+    var m = o[Symbol.asyncIterator], i;
+    return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function () { return this; }, i);
+    function verb(n) { i[n] = o[n] && function (v) { return new Promise(function (resolve, reject) { v = o[n](v), settle(resolve, reject, v.done, v.value); }); }; }
+    function settle(resolve, reject, d, v) { Promise.resolve(v).then(function(v) { resolve({ value: v, done: d }); }, reject); }
+};
 // A. Basics with Promise
 // 1. Create a Promise that returns the string "Hello Async" after 2 seconds.
 setTimeout(() => {
@@ -189,10 +196,63 @@ bai16(4000).then((result) => {
     console.log(`Bai 16 result: ${result}`);
 });
 // 17. Use for await...of to iterate over an array of Promises.
-// 18. Write an async function fetchUser(id) that simulates an API call (resolves a user
-// object after 1 second).
-// 19. Create an async function fetchUsers(ids: number[]) that calls fetchUser for each
-// ID.
+const bai17 = (arrays) => __awaiter(void 0, void 0, void 0, function* () {
+    var _a, e_1, _b, _c;
+    const promises = arrays.map(arr => cau9(arr));
+    try {
+        for (var _d = true, promises_1 = __asyncValues(promises), promises_1_1; promises_1_1 = yield promises_1.next(), _a = promises_1_1.done, !_a; _d = true) {
+            _c = promises_1_1.value;
+            _d = false;
+            const result = _c;
+            console.log(`Bai 17 result: ${result}`);
+        }
+    }
+    catch (e_1_1) { e_1 = { error: e_1_1 }; }
+    finally {
+        try {
+            if (!_d && !_a && (_b = promises_1.return)) yield _b.call(promises_1);
+        }
+        finally { if (e_1) throw e_1.error; }
+    }
+});
+const arr1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const arr2 = [2, 4, 6, 8];
+const arr3 = [1, 3, 5, 7];
+(() => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        yield bai17([arr1, arr2, arr3]);
+    }
+    catch (error) {
+        console.error(`Error: ${error}`);
+    }
+}))();
+// 18. Write an async function fetchUser(id) that simulates an API call (resolves a user object after 1 second).
+class User {
+    constructor(id, name) {
+        this.id = id,
+            this.name = name;
+    }
+}
+const fetchUser = (id) => __awaiter(void 0, void 0, void 0, function* () {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve({
+                id,
+                name: `User${id}`
+            });
+        }, 1000);
+    });
+});
+(() => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        const user = yield fetchUser(1);
+        console.log(`Fetched user: ID = ${user.id}, Name = ${user.name}`);
+    }
+    catch (error) {
+        console.error(`Error: ${error}`);
+    }
+}))();
+// 19. Create an async function fetchUsers(ids: number[]) that calls fetchUser for each ID.
 // 20. Add a timeout: if the API call takes more than 2 seconds, throw an error.
 // C. Fetch API & Simulated I/O
 // 21. Use fetch to get data from a public API (e.g.,
