@@ -84,7 +84,17 @@ cau8().then(finalResult => {
     console.log(`final result: ${finalResult}`);
 })
 // 9. Write a Promise that reads an array after 1 second and filters even numbers.
+const cau9 = (arr: Array<number>): Promise<Array<number>> => {
+  return new Promise<Array<number>>((resolve) => {
+    setTimeout(() => {
+      const evenNumbers = arr.filter((e) => e % 2 === 0);
+      resolve(evenNumbers); 
+    }, 1000); 
+  });
+};
 
+let arr = Array.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
+cau9(arr).then(result => console.log(result)); 
 // 10. Use .finally() to log "Done" when a Promise finishes (success or failure).
 
 // B. Async/Await
