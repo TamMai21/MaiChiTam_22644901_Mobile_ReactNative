@@ -110,9 +110,7 @@ const bai11 = async (): Promise<void> => {
     }, 2000);
   });
 };
-
 bai11(); 
-
 // 12. Write an async function that calls simulateTask(2000) and logs the result.
 // 13. Handle errors using try/catch with async/await.
 // 14. Write an async function that takes a number, waits 1 second, and returns the number × 3.
