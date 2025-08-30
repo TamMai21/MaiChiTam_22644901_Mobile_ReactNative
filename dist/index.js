@@ -122,9 +122,22 @@ const bai12 = () => __awaiter(void 0, void 0, void 0, function* () {
     return val;
 });
 bai12().then((result) => {
-    console.log(`Bai 12 ${result}`);
+    console.log(`Bai 12: ${result}`);
 });
 // 13. Handle errors using try/catch with async/await.
+const bai13 = () => __awaiter(void 0, void 0, void 0, function* () {
+    let resl = yield cau4();
+    return resl;
+});
+() => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        const result = yield bai13();
+        console.log(`Bai 13 resolved: ${result}`);
+    }
+    catch (error) {
+        console.log(`Bai 13 error: ${error}`);
+    }
+});
 // 14. Write an async function that takes a number, waits 1 second, and returns the number × 3.
 // 15. Call multiple async functions sequentially using await.
 // 16. Call multiple async functions in parallel using Promise.all().
