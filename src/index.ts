@@ -1,7 +1,7 @@
 // A. Basics with Promise
 // 1. Create a Promise that returns the string "Hello Async" after 2 seconds.
 setTimeout(()=>{
-    console.log('Hello Async');
+    console.log('Bai 1Hello Async');
 }, 2000)
 // 2. Write a function that returns a Promise resolving with the number 10 after 1 second.
 const cau2 =() => {
@@ -12,13 +12,13 @@ const cau2 =() => {
   });
 }
 cau2().then(result => {
-  console.log(result); 
+  console.log(`bai 2: ${result}`); 
 });
 // 3. Write a function that rejects a Promise with the error "Something went wrong" after 1 second.
 const cau3 = ()=> {
     return new Promise((reject)=>{
         setTimeout(()=>{
-            reject("Something went wrong")
+            reject("Bai 3 Something went wrong")
         }, 1000)
     })
 }
@@ -34,13 +34,13 @@ const cau4 = (): Promise<number> => {
         }, 3000)
     })
 };
-cau4().then((num)=>console.log(`resolved number is ${num}`)).catch((num=>console.log(`rejected number is ${num}`)))
+cau4().then((num)=>console.log(`Bai 4 resolved number is ${num}`)).catch((num=>console.log(`rejected number is ${num}`)))
 
 // 5. Create a function simulateTask(time) that returns a Promise resolving with "Task done" after time ms.
 const cau5 = (time: number): Promise<any> => {
     return new Promise((resolve:any)=>{
         setTimeout(()=>{
-            console.log('Task done');
+            console.log('Bai 5 Task done');
         }, time)
     })
 }
@@ -62,13 +62,13 @@ Promise.all([promise1, promise2, promise3])
   .then((results) => {
     console.log('All promises resolved:');
     results.forEach((result, index) => {
-      console.log(`Result of promise ${index + 1}: ${result}`);
+      console.log(`Bai 6 Result of promise ${index + 1}: ${result}`);
     });
   })
 // 7. Use Promise.race() to return whichever Promise resolves first.
 Promise.race([promise1, promise2, promise3])
   .then((results) => {
-    console.log(`Promise resolved first: ${results}`);
+    console.log(`Bai 7 Promise resolved first: ${results}`);
   })
 // 8. Create a Promise chain: square the number 2, then double it, then add 5.
 const cau8 = (): Promise<number> => {
@@ -81,7 +81,7 @@ const cau8 = (): Promise<number> => {
     })
 }
 cau8().then(finalResult => {
-    console.log(`final result: ${finalResult}`);
+    console.log(`Bai 8 final result: ${finalResult}`);
 })
 // 9. Write a Promise that reads an array after 1 second and filters even numbers.
 const cau9 = (arr: Array<number>): Promise<Array<number>> => {
@@ -94,11 +94,25 @@ const cau9 = (arr: Array<number>): Promise<Array<number>> => {
 };
 
 let arr = Array.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
-cau9(arr).then(result => console.log(result)); 
+cau9(arr).then(result => console.log(`bai 9: ${result}`))
 // 10. Use .finally() to log "Done" when a Promise finishes (success or failure).
+.finally(() => {
+    console.log('Bai 10: Promise has finished.'); 
+  });
 
 // B. Async/Await
 // 11. Convert Exercise 1 into async/await.
+const bai11 = async (): Promise<void> => {
+  await new Promise<void>((resolve) => {
+    setTimeout(() => {
+      console.log('Bai 11: Hello Async');
+      resolve(); 
+    }, 2000);
+  });
+};
+
+bai11(); 
+
 // 12. Write an async function that calls simulateTask(2000) and logs the result.
 // 13. Handle errors using try/catch with async/await.
 // 14. Write an async function that takes a number, waits 1 second, and returns the number × 3.

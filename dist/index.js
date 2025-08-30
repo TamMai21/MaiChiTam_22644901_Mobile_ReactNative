@@ -1,4 +1,13 @@
 "use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
 // A. Basics with Promise
 // 1. Create a Promise that returns the string "Hello Async" after 2 seconds.
 setTimeout(() => {
@@ -84,18 +93,28 @@ cau8().then(finalResult => {
 // 9. Write a Promise that reads an array after 1 second and filters even numbers.
 const cau9 = (arr) => {
     return new Promise((resolve) => {
-        setTimeout((arr) => {
-            return arr.filter((e) => {
-                return e % 2 === 0;
-            });
+        setTimeout(() => {
+            const evenNumbers = arr.filter((e) => e % 2 === 0);
+            resolve(evenNumbers);
         }, 1000);
     });
 };
 let arr = Array.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
-cau9(arr).then(result => console.log(result));
-// 10. Use .finally() to log "Done" when a Promise finishes (success or failure).
+cau9(arr).then(result => console.log(`cau 9: ${result}`))
+    // 10. Use .finally() to log "Done" when a Promise finishes (success or failure).
+    .finally(() => {
+    console.log('Tuan 10: Promise has finished.');
+});
 // B. Async/Await
 // 11. Convert Exercise 1 into async/await.
+() => __awaiter(void 0, void 0, void 0, function* () {
+    yield new Promise((resolve) => {
+        setTimeout(() => {
+            console.log('Bai 11 Hello Async');
+            resolve();
+        }, 2000);
+    });
+});
 // 12. Write an async function that calls simulateTask(2000) and logs the result.
 // 13. Handle errors using try/catch with async/await.
 // 14. Write an async function that takes a number, waits 1 second, and returns the number × 3.
