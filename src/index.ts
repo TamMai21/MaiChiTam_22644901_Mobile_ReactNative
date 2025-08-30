@@ -46,7 +46,25 @@ const cau5 = (time: number): Promise<any> => {
 }
 cau5(4000).then((res)=>{})
 // 6. Use Promise.all() to run 3 simulated Promises in parallel and print the result.
+const simulate = (delay: number, value: any): Promise<any> => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(value);
+    }, delay);
+  });
+};
 
+const promise1 = simulate(1000, 'First Promise resolved after 1 second');
+const promise2 = simulate(2000, 'Second Promise resolved after 2 seconds');
+const promise3 = simulate(1500, 'Third Promise resolved after 1.5 seconds');
+
+Promise.all([promise1, promise2, promise3])
+  .then((results) => {
+    console.log('All promises resolved:');
+    results.forEach((result, index) => {
+      console.log(`Result of promise ${index + 1}: ${result}`);
+    });
+  })
 // 7. Use Promise.race() to return whichever Promise resolves first.
 
 // 8. Create a Promise chain: square the number 2, then double it, then add 5.
