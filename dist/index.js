@@ -1,0 +1,126 @@
+"use strict";
+// A. Basics with Promise
+// 1. Create a Promise that returns the string "Hello Async" after 2 seconds.
+setTimeout(() => {
+    console.log('Hello Async');
+}, 2000);
+// 2. Write a function that returns a Promise resolving with the number 10 after 1 second.
+const cau2 = () => {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve(10);
+        }, 1000);
+    });
+};
+cau2().then(result => {
+    console.log(result);
+});
+// 3. Write a function that rejects a Promise with the error "Something went wrong" after 1 second.
+const cau3 = () => {
+    return new Promise((reject) => {
+        setTimeout(() => {
+            reject("Something went wrong");
+        }, 1000);
+    });
+};
+cau3().then(result => console.log(result));
+// 4. Use .then() and .catch() to handle a Promise that returns a random number.
+const cau4 = () => {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            let numbe = Math.random();
+            if (numbe > 0.5)
+                resolve(numbe);
+            reject(numbe);
+        }, 3000);
+    });
+};
+cau4().then((num) => console.log(`resolved number is ${num}`)).catch((num => console.log(`rejected number is ${num}`)));
+// 5. Create a function simulateTask(time) that returns a Promise resolving with "Task done" after time ms.
+const cau5 = (time) => {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            console.log('Task done');
+        }, time);
+    });
+};
+cau5(4000).then((res) => { });
+// 6. Use Promise.all() to run 3 simulated Promises in parallel and print the result.
+const simulate = (delay, value) => {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve(value);
+        }, delay);
+    });
+};
+const promise1 = simulate(1000, 'First Promise resolved after 1 second');
+const promise2 = simulate(2000, 'Second Promise resolved after 2 seconds');
+const promise3 = simulate(1500, 'Third Promise resolved after 1.5 seconds');
+Promise.all([promise1, promise2, promise3])
+    .then((results) => {
+    console.log('All promises resolved:');
+    results.forEach((result, index) => {
+        console.log(`Result of promise ${index + 1}: ${result}`);
+    });
+});
+// 7. Use Promise.race() to return whichever Promise resolves first.
+Promise.race([promise1, promise2, promise3])
+    .then((results) => {
+    console.log(`Promise resolved first: ${results}`);
+});
+// 8. Create a Promise chain: square the number 2, then double it, then add 5.
+const cau8 = () => {
+    return new Promise((resolve) => {
+        resolve(Math.sqrt(2));
+    }).then((result) => {
+        return result * 2;
+    }).then((result) => {
+        return result + 5;
+    });
+};
+cau8().then(finalResult => {
+    console.log(`final result: ${finalResult}`);
+});
+// 9. Write a Promise that reads an array after 1 second and filters even numbers.
+const cau9 = (arr) => {
+    return new Promise((resolve) => {
+        setTimeout((arr) => {
+            return arr.filter((e) => {
+                return e % 2 === 0;
+            });
+        }, 1000);
+    });
+};
+let arr = Array.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
+cau9(arr).then(result => console.log(result));
+// 10. Use .finally() to log "Done" when a Promise finishes (success or failure).
+// B. Async/Await
+// 11. Convert Exercise 1 into async/await.
+// 12. Write an async function that calls simulateTask(2000) and logs the result.
+// 13. Handle errors using try/catch with async/await.
+// 14. Write an async function that takes a number, waits 1 second, and returns the number × 3.
+// 15. Call multiple async functions sequentially using await.
+// 16. Call multiple async functions in parallel using Promise.all().
+// 17. Use for await...of to iterate over an array of Promises.
+// 18. Write an async function fetchUser(id) that simulates an API call (resolves a user
+// object after 1 second).
+// 19. Create an async function fetchUsers(ids: number[]) that calls fetchUser for each
+// ID.
+// 20. Add a timeout: if the API call takes more than 2 seconds, throw an error.
+// C. Fetch API & Simulated I/O
+// 21. Use fetch to get data from a public API (e.g.,
+// https://jsonplaceholder.typicode.com/todos/1).
+// 22. Call the API multiple times and log the results.
+// 23. Write an async function that fetches a list of todos and filters out those that are not
+// completed.
+// 24. Write an async function postData() that sends a POST request to a test API.
+// 25. Create a function downloadFile that simulates downloading a file in 3 seconds and logs
+// when done.
+// 26. Use async/await with setTimeout to simulate a 5-second wait.
+// 27. Write a function fetchWithRetry(url, retries) that retries up to retries times if
+// the API call fails.
+// 28. Write an async function batchProcess() that processes 5 async tasks at once (use
+// Promise.all).
+// 29. Write an async function queueProcess() that processes tasks sequentially in a queue.
+// 30. Use async/await + Promise.allSettled() to handle multiple API calls and display their
+// success/failure status.
