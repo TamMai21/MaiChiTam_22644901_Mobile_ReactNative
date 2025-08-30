@@ -15,7 +15,14 @@ cau2().then(result => {
   console.log(result); 
 });
 // 3. Write a function that rejects a Promise with the error "Something went wrong" after 1 second.
-
+const cau3 = ()=> {
+    return new Promise((reject)=>{
+        setTimeout(()=>{
+            reject("Something went wrong")
+        }, 1000)
+    })
+}
+cau3().then(result => console.log(result))
 // 4. Use .then() and .catch() to handle a Promise that returns a random number.
 
 // 5. Create a function simulateTask(time) that returns a Promise resolving with "Task done" after time ms.
