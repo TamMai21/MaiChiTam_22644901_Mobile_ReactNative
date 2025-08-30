@@ -15,86 +15,18 @@ cau2().then(result => {
   console.log(result); 
 });
 // 3. Write a function that rejects a Promise with the error "Something went wrong" after 1 second.
-const cau3 = ()=> {
-    return new Promise((reject)=>{
-        setTimeout(()=>{
-            reject("Something went wrong")
-        }, 1000)
-    })
-}
-cau3().then(result => console.log(result))
+
 // 4. Use .then() and .catch() to handle a Promise that returns a random number.
-const cau4 = (): Promise<number> => {
-    return new Promise((resolve, reject)=>{
-        setTimeout(()=>{
-            let numbe = Math.random()
-            if(numbe > 0.5)
-                resolve(numbe)
-            reject(numbe)
-        }, 3000)
-    })
-};
-cau4().then((num)=>console.log(`resolved number is ${num}`)).catch((num=>console.log(`rejected number is ${num}`)))
 
 // 5. Create a function simulateTask(time) that returns a Promise resolving with "Task done" after time ms.
-const cau5 = (time: number): Promise<any> => {
-    return new Promise((resolve:any)=>{
-        setTimeout(()=>{
-            console.log('Task done');
-        }, time)
-    })
-}
-cau5(4000).then((res)=>{})
+
 // 6. Use Promise.all() to run 3 simulated Promises in parallel and print the result.
-const simulate = (delay: number, value: any): Promise<any> => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(value);
-    }, delay);
-  });
-};
 
-const promise1 = simulate(1000, 'First Promise resolved after 1 second');
-const promise2 = simulate(2000, 'Second Promise resolved after 2 seconds');
-const promise3 = simulate(1500, 'Third Promise resolved after 1.5 seconds');
-
-Promise.all([promise1, promise2, promise3])
-  .then((results) => {
-    console.log('All promises resolved:');
-    results.forEach((result, index) => {
-      console.log(`Result of promise ${index + 1}: ${result}`);
-    });
-  })
 // 7. Use Promise.race() to return whichever Promise resolves first.
-Promise.race([promise1, promise2, promise3])
-  .then((results) => {
-    console.log(`Promise resolved first: ${results}`);
-  })
-// 8. Create a Promise chain: square the number 2, then double it, then add 5.
-const cau8 = (): Promise<number> => {
-    return new Promise<number>((resolve)=>{
-        resolve(Math.sqrt(2))
-    }).then((result) =>{
-        return result * 2;
-    }).then((result)=>{
-        return result + 5;
-    })
-}
-cau8().then(finalResult => {
-    console.log(`final result: ${finalResult}`);
-})
-// 9. Write a Promise that reads an array after 1 second and filters even numbers.
-const cau9 = (arr: Array<number>): Promise<Array<number>> => {
-  return new Promise<Array<number>>((resolve) => {
-    setTimeout(() => {
-      const evenNumbers = arr.filter((e) => e % 2 === 0);
-      resolve(evenNumbers); 
-    }, 1000); 
-  });
-};
 
-let arr = Array.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
-cau9(arr).then(result => console.log(result)); // Logs the even numbers after 1 second
+// 8. Create a Promise chain: square the number 2, then double it, then add 5.
+
+// 9. Write a Promise that reads an array after 1 second and filters even numbers.
 
 // 10. Use .finally() to log "Done" when a Promise finishes (success or failure).
 
