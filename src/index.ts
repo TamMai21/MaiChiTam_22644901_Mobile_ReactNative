@@ -37,7 +37,14 @@ const cau4 = (): Promise<number> => {
 cau4().then((num)=>console.log(`resolved number is ${num}`)).catch((num=>console.log(`rejected number is ${num}`)))
 
 // 5. Create a function simulateTask(time) that returns a Promise resolving with "Task done" after time ms.
-
+const cau5 = (time: number): Promise<any> => {
+    return new Promise((resolve:any)=>{
+        setTimeout(()=>{
+            console.log('Task done');
+        }, time)
+    })
+}
+cau5(4000).then((res)=>{})
 // 6. Use Promise.all() to run 3 simulated Promises in parallel and print the result.
 
 // 7. Use Promise.race() to return whichever Promise resolves first.
