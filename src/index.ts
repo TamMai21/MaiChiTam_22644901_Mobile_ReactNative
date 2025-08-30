@@ -71,7 +71,18 @@ Promise.race([promise1, promise2, promise3])
     console.log(`Promise resolved first: ${results}`);
   })
 // 8. Create a Promise chain: square the number 2, then double it, then add 5.
-
+const cau8 = (): Promise<number> => {
+    return new Promise<number>((resolve)=>{
+        resolve(Math.sqrt(2))
+    }).then((result) =>{
+        return result * 2;
+    }).then((result)=>{
+        return result + 5;
+    })
+}
+cau8().then(finalResult => {
+    console.log(`final result: ${finalResult}`);
+})
 // 9. Write a Promise that reads an array after 1 second and filters even numbers.
 
 // 10. Use .finally() to log "Done" when a Promise finishes (success or failure).
