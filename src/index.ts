@@ -143,7 +143,41 @@ const bai14 = async (num: number): Promise<number> => {
 
 bai14(250).then((res) => console.log(`Bai 14: ${res}`));
 // 15. Call multiple async functions sequentially using await.
+const asyncFunc1 = async (num: number): Promise<number> => {
+    return new Promise<number>((resolve) => {
+        setTimeout(() => {
+            resolve(num * 2);
+        }, 1000);
+    });
+};
+
+const asyncFunc2 = async (num: number): Promise<number> => {
+    return new Promise<number>((resolve) => {
+        setTimeout(() => {
+            resolve(num + 10);
+        }, 1000); 
+    });
+};
+
+const asyncFunc3 = async (num: number): Promise<number> => {
+    return new Promise<number>((resolve) => {
+        setTimeout(() => {
+            resolve(num - 5);
+        }, 1000); 
+    });
+};
+
+const bai15 = async (input: number): Promise<number> => {
+    const result1 = await asyncFunc1(input); 
+    const result2 = await asyncFunc2(result1); 
+    const result3 = await asyncFunc3(result2); 
+    return result3; 
+};
+
+
+bai15(100).then((result)=>{console.log(`Bai 15 ${result}`)})
 // 16. Call multiple async functions in parallel using Promise.all().
+
 // 17. Use for await...of to iterate over an array of Promises.
 // 18. Write an async function fetchUser(id) that simulates an API call (resolves a user
 // object after 1 second).
