@@ -177,6 +177,17 @@ const bai15 = (input) => __awaiter(void 0, void 0, void 0, function* () {
 });
 bai15(100).then((result) => { console.log(`Bai 15 ${result}`); });
 // 16. Call multiple async functions in parallel using Promise.all().
+const bai16 = (input) => __awaiter(void 0, void 0, void 0, function* () {
+    const results = yield Promise.all([
+        asyncFunc1(input),
+        asyncFunc2(input),
+        asyncFunc3(input)
+    ]);
+    return results;
+});
+bai16(4000).then((result) => {
+    console.log(`Bai 16 result: ${result}`);
+});
 // 17. Use for await...of to iterate over an array of Promises.
 // 18. Write an async function fetchUser(id) that simulates an API call (resolves a user
 // object after 1 second).

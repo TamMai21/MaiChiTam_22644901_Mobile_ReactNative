@@ -189,10 +189,54 @@ bai16(4000).then((result)=>{
     console.log(`Bai 16 result: ${result}`);
 })
 // 17. Use for await...of to iterate over an array of Promises.
-// 18. Write an async function fetchUser(id) that simulates an API call (resolves a user
-// object after 1 second).
-// 19. Create an async function fetchUsers(ids: number[]) that calls fetchUser for each
-// ID.
+const bai17 = async (arrays: Array<Array<number>>): Promise<void> => {
+  const promises = arrays.map(arr => cau9(arr)); 
+  for await (const result of promises) {
+    console.log(`Bai 17 result: ${result}`);
+  }
+};
+
+const arr1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const arr2 = [2, 4, 6, 8];
+const arr3 = [1, 3, 5, 7];
+
+(async () => {
+  try {
+    await bai17([arr1, arr2, arr3]);
+  } catch (error) {
+    console.error(`Error: ${error}`);
+    }
+})();
+// 18. Write an async function fetchUser(id) that simulates an API call (resolves a user object after 1 second).
+class User {
+  id: number;
+  name: string;
+  constructor(id: number, name: string){
+    this.id = id,
+    this.name = name
+  }
+}
+
+const fetchUser = async (id: number): Promise<User> => {
+  return new Promise<User>((resolve) => {
+    setTimeout(() => {
+      resolve({
+        id,
+        name: `User${id}`
+      });
+    }, 1000);
+  });
+};
+(async () => {
+  try {
+    const user = await fetchUser(1);
+    console.log(`Fetched user: ID = ${user.id}, Name = ${user.name}`);
+  } catch (error) {
+    console.error(`Error: ${error}`);
+  }
+})();
+// 19. Create an async function fetchUsers(ids: number[]) that calls fetchUser for each ID.
+
 // 20. Add a timeout: if the API call takes more than 2 seconds, throw an error.
 
 // C. Fetch API & Simulated I/O
