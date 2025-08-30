@@ -24,6 +24,17 @@ const cau3 = ()=> {
 }
 cau3().then(result => console.log(result))
 // 4. Use .then() and .catch() to handle a Promise that returns a random number.
+const cau4 = (): Promise<number> => {
+    return new Promise((resolve, reject)=>{
+        setTimeout(()=>{
+            let numbe = Math.random()
+            if(numbe > 0.5)
+                resolve(numbe)
+            reject(numbe)
+        }, 3000)
+    })
+};
+cau4().then((num)=>console.log(`resolved number is ${num}`)).catch((num=>console.log(`rejected number is ${num}`)))
 
 // 5. Create a function simulateTask(time) that returns a Promise resolving with "Task done" after time ms.
 
