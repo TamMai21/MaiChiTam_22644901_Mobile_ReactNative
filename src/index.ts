@@ -34,7 +34,7 @@ const cau4 = (): Promise<number> => {
         }, 3000)
     })
 };
-cau4().then((num)=>console.log(`Bai 4 resolved number is ${num}`)).catch((num=>console.log(`rejected number is ${num}`)))
+cau4().then((num)=>console.log(`Bai 4 resolved number is ${num}`)).catch((num=>console.log(`Bai 4 rejected number is ${num}`)))
 
 // 5. Create a function simulateTask(time) that returns a Promise resolving with "Task done" after time ms.
 const cau5 = (time: number): Promise<any> => {
@@ -112,6 +112,13 @@ const bai11 = async (): Promise<void> => {
 };
 bai11(); 
 // 12. Write an async function that calls simulateTask(2000) and logs the result.
+const bai12 = async (): Promise<void> => {
+    let val = await simulate(6000, "value bai 12")
+    return val
+}
+bai12().then((result)=>{
+    console.log(`Bai 12: ${result}`);
+})
 // 13. Handle errors using try/catch with async/await.
 // 14. Write an async function that takes a number, waits 1 second, and returns the number × 3.
 // 15. Call multiple async functions sequentially using await.
