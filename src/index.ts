@@ -253,7 +253,31 @@ const fetchUsers = async (ids: number[]): Promise<User[]> => {
   }
 })();
 // 20. Add a timeout: if the API call takes more than 2 seconds, throw an error.
+const timeout = async <T>(promise: Promise<T>, ms: number, errorMessage: string): Promise<T> => {
+  let timeoutId: NodeJS.Timeout;
+  const timeoutPromise = new Promise<T>((_, reject) => {
+    timeoutId = setTimeout(() => {
+      reject(new Error(errorMessage));
+    }, ms);
+  });
+  return Promise.race([promise, timeoutPromise]).finally(() => {
+    clearTimeout(timeoutId);
+  });
+};
 
+
+
+(async () => {
+  try {
+    const users = await fetchUsers([1, 2, 3]);
+    console.log("Fetched users:");
+    users.forEach(user => {
+      console.log(`ID = ${user.id}, Name = ${user.name}`);
+    });
+  } catch (error) {
+    console.error(`Error: ${error}`);
+  }
+})();
 // C. Fetch API & Simulated I/O
 // 21. Use fetch to get data from a public API (e.g.,
 // https://jsonplaceholder.typicode.com/todos/1).
