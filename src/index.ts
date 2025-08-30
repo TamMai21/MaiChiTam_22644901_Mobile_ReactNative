@@ -66,7 +66,10 @@ Promise.all([promise1, promise2, promise3])
     });
   })
 // 7. Use Promise.race() to return whichever Promise resolves first.
-
+Promise.race([promise1, promise2, promise3])
+  .then((results) => {
+    console.log(`Promise resolved first: ${results}`);
+  })
 // 8. Create a Promise chain: square the number 2, then double it, then add 5.
 
 // 9. Write a Promise that reads an array after 1 second and filters even numbers.
